@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  app:
+    image: oven/bun:1
+    container_name: mm-dev
+    working_dir: /app
+    ports:
+      - "5173:3111"  # 前端开发服务器
+    volumes:
+      - .:/app
+      - /app/node_modules
+      - ./data:/app/data  # 持久化数据库文件
+    environment:
+      - NODE_ENV=development
+      - PORT=3111
+    command: sh -c "rm -rf bun.lock && bun install && bun run build:prod && bun run prod"
+    restart: unless-stopped
+    stdin_open: true
+    tty: true
